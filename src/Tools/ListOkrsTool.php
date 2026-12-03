@@ -143,6 +143,28 @@ class ListOkrsTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'okrs' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'owner_user_id' => ['type' => 'integer', 'description' => 'Ersteller-ID'],
+                        'manager_user_id' => ['type' => 'integer', 'description' => 'Manager-ID'],
+                        'manager_name' => ['type' => 'string', 'description' => 'Manager-Name'],
+                        'is_template' => ['type' => 'boolean', 'description' => 'Template-Flag'],
+                        'auto_transfer' => ['type' => 'boolean', 'description' => 'Auto-Transfer'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'created_at' => ['type' => 'string', 'description' => 'Erstellt am'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl OKRs'],
+                    'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

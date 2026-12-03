@@ -142,6 +142,17 @@ class OkrOverviewTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'module' => ['type' => 'string', 'description' => 'Modulname (okr)'],
+                    'scope' => ['type' => 'object', 'description' => 'Scope-Informationen'],
+                    'entities' => ['type' => 'object', 'description' => 'Entitäten-Beschreibungen'],
+                    'relationships' => ['type' => 'object', 'description' => 'Beziehungen'],
+                    'workflows' => ['type' => 'object', 'description' => 'Typische Workflows'],
+                    'related_tools' => ['type' => 'object', 'description' => 'Verwandte Tools'],
+                ],
+            ],
         ];
     }
 }

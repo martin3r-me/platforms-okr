@@ -179,6 +179,28 @@ class ListCyclesTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'cycles' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'okr_id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'type' => ['type' => 'string', 'description' => 'Typ'],
+                        'status' => ['type' => 'string', 'description' => 'Status'],
+                        'notes' => ['type' => 'string', 'description' => 'Notizen'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'cycle_template_id' => ['type' => 'integer', 'description' => 'Template-ID'],
+                        'template' => ['type' => 'object', 'description' => 'Zeit-Template'],
+                        'counts' => ['type' => 'object', 'description' => 'Objective-/KR-Zähler'],
+                        'created_at' => ['type' => 'string', 'description' => 'Erstellt am'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Cycles'],
+                    'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

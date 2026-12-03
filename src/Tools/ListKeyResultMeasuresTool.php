@@ -99,6 +99,33 @@ class ListKeyResultMeasuresTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'key_result_id' => ['type' => 'integer', 'description' => 'Erfolgskriterium-ID'],
+                    'kr_progress' => ['type' => 'number', 'description' => 'KR-Fortschritt'],
+                    'kr_completed' => ['type' => 'boolean', 'description' => 'KR abgeschlossen'],
+                    'measures' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Measure-ID'],
+                        'metric_key' => ['type' => 'string', 'description' => 'Metrik-Schlüssel'],
+                        'selector' => ['type' => 'string', 'description' => 'Selektor'],
+                        'role' => ['type' => 'string', 'description' => 'Rolle'],
+                        'value_type' => ['type' => 'string', 'description' => 'Wert-Typ'],
+                        'polarity' => ['type' => 'string', 'description' => 'Polarität'],
+                        'target_value' => ['type' => 'number', 'description' => 'Zielwert'],
+                        'baseline_value' => ['type' => 'number', 'description' => 'Basiswert'],
+                        'weight' => ['type' => 'number', 'description' => 'Gewicht'],
+                        'window_mode' => ['type' => 'string', 'description' => 'Fenster-Modus'],
+                        'current_value' => ['type' => 'number', 'description' => 'Aktueller Wert'],
+                        'achievement' => ['type' => 'number', 'description' => 'Zielerreichung'],
+                        'is_available' => ['type' => 'boolean', 'description' => 'Verfügbar'],
+                        'label' => ['type' => 'string', 'description' => 'Bezeichnung'],
+                        'last_synced_at' => ['type' => 'string', 'description' => 'Zuletzt synchronisiert'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Measures'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

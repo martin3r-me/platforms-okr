@@ -118,6 +118,35 @@ class GetOkrTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'okr' => ['type' => 'object', 'description' => 'OKR-Container', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'owner_user_id' => ['type' => 'integer', 'description' => 'Ersteller-ID'],
+                        'manager_user_id' => ['type' => 'integer', 'description' => 'Manager-ID'],
+                        'manager_name' => ['type' => 'string', 'description' => 'Manager-Name'],
+                        'is_template' => ['type' => 'boolean', 'description' => 'Template-Flag'],
+                        'auto_transfer' => ['type' => 'boolean', 'description' => 'Auto-Transfer'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'created_at' => ['type' => 'string', 'description' => 'Erstellt am'],
+                    ]],
+                    'cycles' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'okr_id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'status' => ['type' => 'string', 'description' => 'Status'],
+                        'type' => ['type' => 'string', 'description' => 'Typ'],
+                        'cycle_template_id' => ['type' => 'integer', 'description' => 'Template-ID'],
+                        'template' => ['type' => 'object', 'description' => 'Zeit-Template'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

@@ -140,6 +140,28 @@ class ListKeyResultsTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'cycle_id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                    'objective_id' => ['type' => 'integer', 'description' => 'Objective-ID'],
+                    'key_results' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Erfolgskriterium-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'objective_id' => ['type' => 'integer', 'description' => 'Objective-ID'],
+                        'objective_title' => ['type' => 'string', 'description' => 'Objective-Titel'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'order' => ['type' => 'integer', 'description' => 'Reihenfolge'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'value_summary' => ['type' => 'object', 'description' => 'Wert-Zusammenfassung'],
+                        'latest_performance' => ['type' => 'object', 'description' => 'Letzter Snapshot'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Erfolgskriterien'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

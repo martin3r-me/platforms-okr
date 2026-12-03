@@ -245,6 +245,26 @@ class GetContextKeyResultsTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'context' => ['type' => 'object', 'description' => 'Kontext (Typ, ID, Label)'],
+                    'summary' => ['type' => 'object', 'description' => 'Zusammenfassung (total/direct/covered)'],
+                    'key_results' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Erfolgskriterium-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'objective' => ['type' => 'object', 'description' => 'Zugehöriges Objective'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'value_summary' => ['type' => 'object', 'description' => 'Wert-Zusammenfassung'],
+                        'is_direct' => ['type' => 'boolean', 'description' => 'Direkt verknüpft'],
+                        'is_covered' => ['type' => 'boolean', 'description' => 'Über Root abgedeckt'],
+                        'link_type' => ['type' => 'string', 'description' => 'direct|covered|unknown'],
+                    ]]],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

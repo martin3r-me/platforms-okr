@@ -147,6 +147,35 @@ class GetCycleTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'cycle' => ['type' => 'object', 'description' => 'Cycle mit Template und Performance', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'okr_id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'type' => ['type' => 'string', 'description' => 'Typ'],
+                        'status' => ['type' => 'string', 'description' => 'Status'],
+                        'notes' => ['type' => 'string', 'description' => 'Notizen'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'cycle_template_id' => ['type' => 'integer', 'description' => 'Template-ID'],
+                        'template' => ['type' => 'object', 'description' => 'Zeit-Template'],
+                        'performance' => ['type' => 'object', 'description' => 'Performance-Snapshot'],
+                    ]],
+                    'objectives' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Objective-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'is_mountain' => ['type' => 'boolean', 'description' => 'Mountain-Objective'],
+                        'order' => ['type' => 'integer', 'description' => 'Reihenfolge'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'performance' => ['type' => 'object', 'description' => 'Performance-Snapshot'],
+                        'key_results' => ['type' => 'array', 'items' => ['type' => 'object']],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

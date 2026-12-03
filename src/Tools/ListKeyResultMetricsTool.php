@@ -78,6 +78,19 @@ class ListKeyResultMetricsTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'metrics' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'metric_key' => ['type' => 'string', 'description' => 'Metrik-Schlüssel'],
+                        'label' => ['type' => 'string', 'description' => 'Bezeichnung'],
+                        'module' => ['type' => 'string', 'description' => 'Modul'],
+                        'binding' => ['type' => 'string', 'description' => 'Binding'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Metriken'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

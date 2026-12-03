@@ -104,6 +104,24 @@ class ListCycleTemplatesTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'cycle_templates' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Template-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'label' => ['type' => 'string', 'description' => 'Bezeichnung'],
+                        'type' => ['type' => 'string', 'description' => 'Typ'],
+                        'starts_at' => ['type' => 'string', 'description' => 'Startdatum'],
+                        'ends_at' => ['type' => 'string', 'description' => 'Enddatum'],
+                        'sort_index' => ['type' => 'integer', 'description' => 'Sortierung'],
+                        'is_standard' => ['type' => 'boolean', 'description' => 'Standard-Flag'],
+                        'is_current' => ['type' => 'boolean', 'description' => 'Aktuelle Periode'],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Templates'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

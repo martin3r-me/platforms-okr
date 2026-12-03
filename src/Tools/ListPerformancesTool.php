@@ -216,6 +216,14 @@ class ListPerformancesTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'meta' => ['type' => 'object', 'description' => 'Scope und Filter-Metadaten'],
+                    'items' => ['type' => 'array', 'items' => ['type' => 'object']],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Snapshots'],
+                ],
+            ],
         ];
     }
 }

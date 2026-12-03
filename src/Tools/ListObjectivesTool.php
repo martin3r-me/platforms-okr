@@ -139,6 +139,27 @@ class ListObjectivesTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'cycle_id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                    'objectives' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Objective-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'okr_id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'cycle_id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'is_mountain' => ['type' => 'boolean', 'description' => 'Mountain-Objective'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'order' => ['type' => 'integer', 'description' => 'Reihenfolge'],
+                        'key_results' => ['type' => 'array', 'items' => ['type' => 'object']],
+                    ]]],
+                    'count' => ['type' => 'integer', 'description' => 'Anzahl Objectives'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

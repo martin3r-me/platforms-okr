@@ -124,6 +124,37 @@ class GetObjectiveTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'objective' => ['type' => 'object', 'description' => 'Objective mit Performance', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Objective-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'okr_id' => ['type' => 'integer', 'description' => 'OKR-ID'],
+                        'cycle_id' => ['type' => 'integer', 'description' => 'Cycle-ID'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'is_mountain' => ['type' => 'boolean', 'description' => 'Mountain-Objective'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'order' => ['type' => 'integer', 'description' => 'Reihenfolge'],
+                        'performance' => ['type' => 'object', 'description' => 'Performance-Snapshot'],
+                    ]],
+                    'key_results' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Erfolgskriterium-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'order' => ['type' => 'integer', 'description' => 'Reihenfolge'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'weight' => ['type' => 'number', 'description' => 'Rollup-Gewicht'],
+                        'role' => ['type' => 'string', 'description' => 'Rolle'],
+                        'is_metric_driven' => ['type' => 'boolean', 'description' => 'Metrik-gesteuert'],
+                        'value_summary' => ['type' => 'object', 'description' => 'Wert-Zusammenfassung'],
+                        'latest_performance' => ['type' => 'object', 'description' => 'Letzter Snapshot'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

@@ -114,6 +114,27 @@ class GetKeyResultTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'key_result' => ['type' => 'object', 'description' => 'Erfolgskriterium mit Performance', 'properties' => [
+                        'id' => ['type' => 'integer', 'description' => 'Erfolgskriterium-ID'],
+                        'uuid' => ['type' => 'string', 'description' => 'UUID'],
+                        'objective_id' => ['type' => 'integer', 'description' => 'Objective-ID'],
+                        'objective' => ['type' => 'object', 'description' => 'Zugehöriges Objective'],
+                        'team_id' => ['type' => 'integer', 'description' => 'Team-ID'],
+                        'title' => ['type' => 'string', 'description' => 'Titel'],
+                        'description' => ['type' => 'string', 'description' => 'Beschreibung'],
+                        'order' => ['type' => 'integer', 'description' => 'Reihenfolge'],
+                        'performance_score' => ['type' => 'number', 'description' => 'Fortschritt'],
+                        'weight' => ['type' => 'number', 'description' => 'Rollup-Gewicht'],
+                        'role' => ['type' => 'string', 'description' => 'Rolle'],
+                        'is_metric_driven' => ['type' => 'boolean', 'description' => 'Metrik-gesteuert'],
+                        'value_summary' => ['type' => 'object', 'description' => 'Wert-Zusammenfassung'],
+                        'latest_performance' => ['type' => 'object', 'description' => 'Letzter Performance-Snapshot'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

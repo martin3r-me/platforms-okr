@@ -299,6 +299,20 @@ class GetKeyResultContextsTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'key_result' => ['type' => 'object', 'description' => 'Erfolgskriterium (id, title, objective)'],
+                    'summary' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'type' => ['type' => 'string', 'description' => 'Modellklasse'],
+                        'type_key' => ['type' => 'string', 'description' => 'Lesbarer Typ'],
+                        'count' => ['type' => 'integer', 'description' => 'Anzahl'],
+                    ]]],
+                    'contexts' => ['type' => 'object', 'description' => 'Kontexte gruppiert nach Typ'],
+                    'total_count' => ['type' => 'integer', 'description' => 'Gesamtanzahl Kontexte'],
+                    'message' => ['type' => 'string', 'description' => 'Hinweistext'],
+                ],
+            ],
         ];
     }
 }

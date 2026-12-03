@@ -77,6 +77,7 @@ class DeleteObjectiveTool implements ToolContract, ToolMetadataContract
             'requires_team' => false,
             'risk_level' => 'high',
             'idempotent' => false,
+            'dry_run' => 'transactional',
         ];
     }
 }
